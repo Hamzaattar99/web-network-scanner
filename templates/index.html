@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Network Scanner</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card p-4 w-100 scanner-card">
+
+        <h3 class="text-center mb-4">🛡 Cyber Network Scanner</h3>
+
+        <form method="POST">
+            <div class="mb-3">
+                <input type="text" name="target" id="targetInput" class="form-control"
+                       placeholder="Enter IP or Domain">
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-scan">Scan</button>
+            </div>
+        </form>
+
+        <!-- Progress Bar -->
+        <div class="progress mb-3">
+            <div class="progress-bar bg-success" role="progressbar" id="progressBar"
+                 style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                0%
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="result-box mt-3" id="resultBox">
+            {% if results %}
+                {% for line in results %}
+                    <p>{{ line }}</p>
+                {% endfor %}
+            {% else %}
+                <p>Results will appear here...</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
