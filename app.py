@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify
 import ipaddress
 import socket
 from scanner import scan_ports
+import os
 
 app = Flask(__name__)
 
@@ -41,4 +42,4 @@ def scan():
     
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
